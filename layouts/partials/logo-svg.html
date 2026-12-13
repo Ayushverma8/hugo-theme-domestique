@@ -1,0 +1,3 @@
+{{- /* A chainring mark. Pass (dict "color" "...") ; used inline and as the default favicon. */ -}}
+{{- $c := .color | default "currentColor" -}}
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='{{ $c }}' stroke-width='3'><circle cx='16' cy='16' r='10'/><circle cx='16' cy='16' r='3.5'/></g><g fill='{{ $c }}'><rect x='14.5' y='1.5' width='3' height='4' rx='1'/><rect x='14.5' y='26.5' width='3' height='4' rx='1'/><rect x='1.5' y='14.5' width='4' height='3' rx='1'/><rect x='26.5' y='14.5' width='4' height='3' rx='1'/></g></svg>

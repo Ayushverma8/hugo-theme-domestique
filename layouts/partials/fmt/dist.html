@@ -1,0 +1,8 @@
+{{- /* Formats a distance given in kilometres. Usage: partial "fmt/dist.html" (dict "km" 42.3 "dec" 1 "unit" true) */ -}}
+{{- $km := float (.km | default 0) -}}
+{{- $dec := .dec | default 0 -}}
+{{- $imperial := eq site.Params.units "imperial" -}}
+{{- $v := cond $imperial (mul $km 0.621371) $km -}}
+{{- $s := lang.FormatNumber $dec $v -}}
+{{- if ne .unit false }}{{ $s = printf "%s %s" $s (cond $imperial "mi" "km") }}{{ end -}}
+{{- return $s -}}

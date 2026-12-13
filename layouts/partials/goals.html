@@ -1,0 +1,13 @@
+{{- /* Progress bars from site.Params.goals. Context: the rides data. Each goal: label, target, kind ("distance" | "climb"), note. */ -}}
+{{- $r := . -}}
+{{- range site.Params.goals }}
+  {{- $have := cond (eq .kind "climb") (float $r.climb) (float $r.km) -}}
+  {{- $pct := math.Min 100 (math.Round (mul 100 (div $have (float .target)))) -}}
+  {{- $fmt := cond (eq .kind "climb") "fmt/climb.html" "fmt/dist.html" -}}
+  {{- $key := cond (eq .kind "climb") "m" "km" -}}
+  <div class="goal">
+    <div class="goal-head"><span>{{ .label }}</span><span class="mono">{{ $pct }}%</span></div>
+    <div class="bar" role="img" aria-label="{{ .label }}: {{ $pct }} percent"><span style="width: {{ $pct }}%"></span></div>
+    <small class="muted mono">{{ partial $fmt (dict $key $have "unit" false) }} / {{ partial $fmt (dict $key .target) }}{{ with .note }}, {{ . }}{{ end }}</small>
+  </div>
+{{- end }}

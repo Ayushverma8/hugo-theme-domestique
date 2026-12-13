@@ -1,0 +1,7 @@
+{{- /* Formats climbing given in metres. Usage: partial "fmt/climb.html" (dict "m" 1200 "unit" true) */ -}}
+{{- $m := float (.m | default 0) -}}
+{{- $imperial := eq site.Params.units "imperial" -}}
+{{- $v := cond $imperial (mul $m 3.28084) $m -}}
+{{- $s := lang.FormatNumber 0 $v -}}
+{{- if ne .unit false }}{{ $s = printf "%s %s" $s (cond $imperial "ft" "m") }}{{ end -}}
+{{- return $s -}}

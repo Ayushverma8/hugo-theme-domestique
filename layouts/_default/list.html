@@ -1,0 +1,20 @@
+{{ define "main" }}
+<header class="page-hero">
+  <span class="label">{{ .Kind | default "list" }}</span>
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}<div class="lead">{{ . }}</div>{{ end }}
+</header>
+{{- $pages := .Pages }}
+{{- if eq .Kind "taxonomy" }}{{ $pages = .Pages.ByTitle }}{{ end }}
+{{- range $pages.GroupByDate "2006" }}
+<h2 class="year-title mono">{{ .Key }}</h2>
+<ul class="post-list">
+  {{- range .Pages }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <span class="mono muted">{{ .Date.Format "Jan 2" }}{{ with .Params.distance }} · {{ partial "fmt/dist.html" (dict "km" . "dec" 0) }}{{ end }}{{ with .Params.elevation }} · {{ partial "fmt/climb.html" (dict "m" .) }}{{ end }}</span>
+  </li>
+  {{- end }}
+</ul>
+{{- end }}
+{{ end }}

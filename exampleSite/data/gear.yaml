@@ -1,0 +1,32 @@
+bikes:
+  - name: "Gravel bike"
+    type: "gravel"
+    year: 2024
+    km: 3120
+    weight: "9.4 kg"
+    description: "Does everything. Forest roads on Saturday, the long way home on Sunday."
+    parts:
+      - { part: "groupset", model: "1×12 mechanical" }
+      - { part: "wheels", model: "Alloy, tubeless" }
+      - { part: "tyres", model: "40 mm, file tread" }
+  - name: "Road bike"
+    type: "road"
+    year: 2021
+    km: 1210
+    weight: "8.2 kg"
+    description: "For dry days and the club ride."
+    parts:
+      - { part: "groupset", model: "2×11 mechanical" }
+      - { part: "tyres", model: "28 mm" }
+  - name: "Commuter"
+    type: "city"
+    year: 2019
+    km: 468
+    description: "Mudguards, a rack and a bell. Never washed."
+
+kit:
+  - "Mini pump"
+  - "Two tubes, just in case"
+  - "Multi-tool"
+  - "Rear light, always on"
+  - "Wind vest"

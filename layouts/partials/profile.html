@@ -1,0 +1,35 @@
+{{- /* Decorative elevation profile built from the riding calendar: one point per week of the latest year. */ -}}
+{{- $pts := slice -}}
+{{- with . }}
+  {{- $last := time.AsTime .last -}}
+  {{- $start := $last.AddDate 0 0 -364 -}}
+  {{- $days := .days -}}
+  {{- range $w := seq 0 51 }}
+    {{- $sum := 0.0 -}}
+    {{- range $d := seq 0 6 }}
+      {{- $key := ($start.AddDate 0 0 (add (mul $w 7) $d)).Format "2006-01-02" -}}
+      {{- $sum = add $sum (float (index $days $key | default 0)) -}}
+    {{- end }}
+    {{- $pts = $pts | append $sum -}}
+  {{- end }}
+{{- end }}
+{{- $max := 1.0 -}}{{- range $pts }}{{ if gt . $max }}{{ $max = . }}{{ end }}{{ end -}}
+{{- $line := "M0 110" -}}
+{{- range $i, $v := $pts }}
+  {{- $x := mul $i (div 960.0 51) -}}
+  {{- $y := sub 110 (mul 80 (div $v $max)) -}}
+  {{- $line = printf "%s L%.1f %.1f" $line $x $y -}}
+{{- end }}
+<figure class="profile" aria-hidden="true">
+  <svg viewBox="0 0 960 120" preserveAspectRatio="none">
+    <defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pf-top"/><stop offset="1" class="pf-bot"/></linearGradient></defs>
+    {{- if $pts }}
+    <path class="pf-area" d="{{ $line }} L960 120 L0 120Z"/>
+    <path class="pf-line" d="{{ $line }}"/>
+    {{- else }}
+    <path class="pf-area" d="M0 100 C120 60 200 90 320 70 S520 20 640 60 S840 80 960 40 L960 120 L0 120Z"/>
+    <path class="pf-line" d="M0 100 C120 60 200 90 320 70 S520 20 640 60 S840 80 960 40"/>
+    {{- end }}
+  </svg>
+  {{- with . }}<figcaption class="mono muted">last 52 weeks, {{ partial "fmt/unit.html" "dist" }} per week</figcaption>{{ end }}
+</figure>

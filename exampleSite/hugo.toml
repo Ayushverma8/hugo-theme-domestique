@@ -1,0 +1,58 @@
+baseURL = "https://example.org/"
+locale = "en"
+title = "Lea Moreau"
+theme = "hugo-theme-domestique"
+themesDir = "../.."
+
+[pagination]
+  pagerSize = 20
+
+[taxonomies]
+  tag = "tags"
+
+[menus]
+  [[menus.main]]
+    name = "Rides"
+    url = "/rides/"
+    weight = 10
+  [[menus.main]]
+    name = "Stats"
+    url = "/stats/"
+    weight = 20
+  [[menus.main]]
+    name = "Garage"
+    url = "/gear/"
+    weight = 30
+  [[menus.main]]
+    name = "About"
+    url = "/about/"
+    weight = 40
+
+[params]
+  description = "Rides, routes and numbers from a weekend cyclist. A demo of the Domestique Hugo theme."
+  tagline = "Weekend miles, early starts, long climbs."
+  author = "Lea Moreau"
+  units = "metric"            # or "imperial"
+  # accent = "#2f9e44"        # change the accent colour
+  offSeason = [1, 2, 11, 12]  # months drawn in grey on the charts
+  ridesSection = "rides"
+  statsURL = "/stats/"
+  gearURL = "/gear/"
+  goalsTitle = "How far, really?"
+  footerNote = "No cookies, no tracking."
+
+  [[params.goals]]
+    label = "Paris to Istanbul"
+    target = 2900
+    kind = "distance"
+    note = "the old Orient Express route"
+  [[params.goals]]
+    label = "Cairo to Cape Town"
+    target = 10500
+    kind = "distance"
+    note = "the length of Africa"
+  [[params.goals]]
+    label = "Everest, ten times"
+    target = 88490
+    kind = "climb"
+    note = "sea level to summit, again and again"

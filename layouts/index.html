@@ -1,0 +1,68 @@
+{{ define "main" }}
+{{- $r := hugo.Data.rides -}}
+{{- $reports := where site.RegularPages "Section" (site.Params.ridesSection | default "rides") -}}
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>{{ .Title | default site.Title }}</h1>
+    {{- with .Params.tagline | default site.Params.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+    <div class="prose">{{ .Content }}</div>
+    {{- with .Params.buttons }}
+    <p class="cta">{{ range . }}<a href="{{ .url | relURL }}"{{ if .primary }} class="primary"{{ end }}>{{ .label }}</a>{{ end }}</p>
+    {{- end }}
+  </div>
+</section>
+
+{{ partial "profile.html" $r }}
+
+<section class="bento">
+  {{- with $r }}
+  <a class="tile t-dist" href="{{ site.Params.statsURL | default "/stats/" | relURL }}">
+    <span class="label">distance</span>
+    <h2>{{ partial "fmt/dist.html" (dict "km" .km) }} since {{ (time.AsTime .first).Format "2006" }}</h2>
+    {{- $max := 1.0 -}}{{- range .by_month }}{{ if gt (float .) $max }}{{ $max = float . }}{{ end }}{{ end -}}
+    {{- $off := site.Params.offSeason | default slice -}}
+    <div class="spark" aria-label="Distance by month">
+      {{- range $i, $km := .by_month }}<span class="{{ if in $off (add $i 1) }}off{{ end }}" style="height: {{ math.Max 4 (math.Round (mul 100 (div (float $km) $max))) }}%"></span>{{ end -}}
+    </div>
+    <div class="spark-l mono"><span>jan</span><span>jul</span><span>dec</span></div>
+    <dl class="mini-stats">
+      <div><dt>rides</dt><dd>{{ .rides }}</dd></div>
+      <div><dt>climbed</dt><dd>{{ partial "fmt/climb.html" (dict "m" .climb) }}</dd></div>
+      <div><dt>longest</dt><dd>{{ partial "fmt/dist.html" (dict "km" .longest_km "dec" 1) }}</dd></div>
+    </dl>
+    <span class="more">all stats →</span>
+  </a>
+
+  <div class="tile t-goals">
+    <span class="label">goals</span>
+    <h2>{{ site.Params.goalsTitle | default "How far, really?" }}</h2>
+    {{ partial "goals.html" . }}
+  </div>
+  {{- end }}
+
+  {{- with $reports }}
+  <div class="tile t-latest">
+    <span class="label">latest rides</span>
+    <ul class="ride-list">
+      {{- range first 4 . }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="mono muted">{{ .Date.Format "Jan 2" }}{{ with .Params.distance }} · {{ partial "fmt/dist.html" (dict "km" . "dec" 0) }}{{ end }}{{ with .Params.elevation }} · {{ partial "fmt/climb.html" (dict "m" .) }}{{ end }}</span>
+      </li>
+      {{- end }}
+    </ul>
+    <a class="more" href="{{ (site.GetPage (site.Params.ridesSection | default "rides")).RelPermalink }}">all ride reports →</a>
+  </div>
+  {{- end }}
+
+  {{- with hugo.Data.gear }}
+  <a class="tile t-gear" href="{{ site.Params.gearURL | default "/gear/" | relURL }}">
+    <span class="label">garage</span>
+    <h2>{{ len .bikes }} {{ cond (eq (len .bikes) 1) "bike" "bikes" }}</h2>
+    <ul class="chips">{{ range .bikes }}<li>{{ .name }}</li>{{ end }}</ul>
+    <span class="more">the garage →</span>
+  </a>
+  {{- end }}
+</section>
+{{ end }}

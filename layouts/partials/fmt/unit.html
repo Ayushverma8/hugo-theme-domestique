@@ -1,0 +1,4 @@
+{{- /* Returns the short unit label. Usage: partial "fmt/unit.html" "dist" | "climb" | "speed" */ -}}
+{{- $imperial := eq site.Params.units "imperial" -}}
+{{- $u := dict "dist" (cond $imperial "mi" "km") "climb" (cond $imperial "ft" "m") "speed" (cond $imperial "mph" "km/h") -}}
+{{- return index $u . -}}

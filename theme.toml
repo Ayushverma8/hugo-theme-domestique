@@ -1,0 +1,24 @@
+name = "Domestique"
+license = "MIT"
+licenselink = "https://github.com/Ayushverma8/hugo-theme-domestique/blob/main/LICENSE"
+description = "A fast, privacy-first Hugo theme for cyclists: ride stats, a riding calendar, season charts, distance goals, ride reports and a gear garage. No JavaScript frameworks, no trackers, no web fonts."
+homepage = "https://github.com/Ayushverma8/hugo-theme-domestique"
+demosite = "https://github.com/Ayushverma8/hugo-theme-domestique/tree/main/exampleSite"
+tags = ["blog", "personal", "portfolio", "sports", "cycling", "dark", "light", "minimal", "responsive", "data", "dashboard"]
+features = [
+  "ride stats dashboard",
+  "riding calendar heatmap",
+  "monthly season chart",
+  "configurable distance and climbing goals",
+  "ride reports with distance, climbing, time and average speed",
+  "bike garage page",
+  "metric or imperial units",
+  "light and dark mode",
+  "Strava export import script (dates and distances only)",
+  "no trackers, no web fonts, no external requests",
+]
+min_version = "0.158.0"
+
+[author]
+  name = "Domestique contributors"
+  homepage = "https://github.com/Ayushverma8/hugo-theme-domestique"

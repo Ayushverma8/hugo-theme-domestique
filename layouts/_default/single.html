@@ -1,0 +1,21 @@
+{{ define "main" }}
+<article class="article">
+  <header class="page-hero">
+    {{- if .Date }}<span class="label">{{ .Date.Format (site.Params.dateFormat | default "January 2, 2006") }}</span>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  {{ partial "ride-meta.html" . }}
+  <div class="prose">{{ .Content }}</div>
+  {{- with .Params.route }}<p class="route"><a href="{{ . }}" rel="noopener">View the route →</a></p>{{ end }}
+  {{- with .GetTerms "tags" }}
+  <ul class="chips tags">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+  {{- end }}
+  {{- if and .IsPage .Section (ne .Section "") }}
+  <nav class="pager" aria-label="More rides">
+    {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+  {{- end }}
+</article>
+{{ end }}

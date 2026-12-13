@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{- $g := hugo.Data.gear -}}
+<header class="page-hero">
+  <span class="label">garage</span>
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}<div class="lead">{{ . }}</div>{{ end }}
+</header>
+{{- with $g.bikes }}
+<div class="bikes">
+  {{- range . }}
+  <section class="tile bike">
+    <div class="bike-head">
+      <h2>{{ .name }}</h2>
+      {{- with .type }}<span class="badge">{{ . }}</span>{{ end }}
+    </div>
+    {{- with .description }}<p class="muted">{{ . }}</p>{{ end }}
+    <dl class="ride-meta compact">
+      {{- with .year }}<div><dt>since</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{- with .km }}<div><dt>ridden</dt><dd>{{ partial "fmt/dist.html" (dict "km" .) }}</dd></div>{{ end }}
+      {{- with .weight }}<div><dt>weight</dt><dd>{{ . }}</dd></div>{{ end }}
+    </dl>
+    {{- with .parts }}
+    <ul class="parts">{{ range . }}<li><span class="mono muted">{{ .part }}</span> {{ .model }}</li>{{ end }}</ul>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>
+{{- end }}
+{{- with $g.kit }}
+<section class="tile">
+  <span class="label">kit</span>
+  <h2>What else comes along</h2>
+  <ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+</section>
+{{- end }}
+{{ end }}

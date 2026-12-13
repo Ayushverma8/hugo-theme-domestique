@@ -1,0 +1,37 @@
+name: Build example site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        hugo: ["0.158.0", "latest"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: hugo-theme-domestique
+
+      - name: Install Hugo ${{ matrix.hugo }}
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ matrix.hugo }}
+
+      - name: Build exampleSite (warnings are errors)
+        working-directory: hugo-theme-domestique/exampleSite
+        run: hugo --gc --minify --panicOnWarning
+
+      - name: Check the import script runs
+        working-directory: hugo-theme-domestique
+        run: |
+          printf 'Activity Date,Activity Type,Distance,Elevation Gain,Moving Time\n"Jun 1, 2026, 8:00:00 AM",Ride,42.5,310,5400\n' > /tmp/activities.csv
+          python3 tools/strava_to_rides.py /tmp/activities.csv /tmp/rides.json
+          python3 -c "import json; d=json.load(open('/tmp/rides.json')); assert d['rides']==1 and d['km']==42"

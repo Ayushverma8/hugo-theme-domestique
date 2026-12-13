@@ -1,0 +1,18 @@
+{{- /* Stat strip for a ride report. Front matter: distance (km), elevation (m), moving_time ("3h12m"), bike, route. */ -}}
+{{- $p := .Params -}}
+{{- if or $p.distance $p.elevation $p.moving_time }}
+<dl class="ride-meta">
+  {{- with $p.distance }}<div><dt>distance</dt><dd>{{ partial "fmt/dist.html" (dict "km" . "dec" 1) }}</dd></div>{{ end }}
+  {{- with $p.elevation }}<div><dt>climbing</dt><dd>{{ partial "fmt/climb.html" (dict "m" .) }}</dd></div>{{ end }}
+  {{- with $p.moving_time }}
+    {{- $d := time.ParseDuration . -}}
+    <div><dt>moving time</dt><dd>{{ int $d.Hours }}h {{ printf "%02d" (mod (int $d.Minutes) 60) }}m</dd></div>
+    {{- with $p.distance }}
+      {{- $kmh := div (float .) $d.Hours -}}
+      {{- $speed := cond (eq site.Params.units "imperial") (mul $kmh 0.621371) $kmh -}}
+      <div><dt>avg speed</dt><dd>{{ lang.FormatNumber 1 $speed }} {{ partial "fmt/unit.html" "speed" }}</dd></div>
+    {{- end }}
+  {{- end }}
+  {{- with $p.bike }}<div><dt>bike</dt><dd>{{ . }}</dd></div>{{ end }}
+</dl>
+{{- end }}

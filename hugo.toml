@@ -1,0 +1,9 @@
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = "0.158.0"
+
+[params]
+  # Defaults; override any of these in your site's hugo.toml.
+  units = "metric"          # "metric" (km, m) or "imperial" (mi, ft)
+  dateFormat = "January 2, 2006"

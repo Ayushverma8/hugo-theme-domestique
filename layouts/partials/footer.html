@@ -1,0 +1,9 @@
+<footer class="site-footer">
+  <svg class="profile-rule" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 L40 20 L80 14 L120 17 L170 8 L210 12 L250 5 L300 15 L350 11 L400 18 L450 9 L500 13 L550 6 L600 16"/></svg>
+  <p>
+    <span>© {{ now.Year }} {{ site.Params.author | default site.Title }}</span>
+    {{- with site.Params.footerNote }}<span class="dot" aria-hidden="true">·</span><span>{{ . | markdownify }}</span>{{ end }}
+    {{- if not site.Params.hideCredit }}<span class="dot" aria-hidden="true">·</span><span>Built with <a href="https://github.com/Ayushverma8/hugo-theme-domestique">Domestique</a></span>{{ end }}
+    <a class="totop" href="#">↑ top</a>
+  </p>
+</footer>

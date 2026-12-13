@@ -1,0 +1,14 @@
+{{- /* Distance by month. Context: a slice of 12 kilometre values. Off-season months come from site.Params.offSeason (1-12). */ -}}
+{{- $months := slice "J" "F" "M" "A" "M" "J" "J" "A" "S" "O" "N" "D" -}}
+{{- $off := site.Params.offSeason | default slice -}}
+{{- $max := 1.0 -}}{{- range . }}{{ if gt (float .) $max }}{{ $max = float . }}{{ end }}{{ end -}}
+<div class="season-chart" role="img" aria-label="Distance by month">
+  {{- range $i, $km := . }}
+    {{- $isOff := in $off (add $i 1) -}}
+    <div class="col{{ if $isOff }} off{{ end }}{{ if eq (float $km) $max }} peak{{ end }}">
+      <span class="v">{{ if $km }}{{ partial "fmt/dist.html" (dict "km" $km "unit" false) }}{{ else }}·{{ end }}</span>
+      <span class="fill" style="height: {{ math.Round (mul 100 (div (float $km) $max)) }}%"></span>
+    </div>
+  {{- end }}
+</div>
+<div class="season-labels">{{ range $months }}<span>{{ . }}</span>{{ end }}</div>

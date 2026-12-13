@@ -1,0 +1,71 @@
+{{ define "main" }}
+{{- $r := hugo.Data.rides -}}
+{{- if not $r }}
+<p class="notice">No ride data yet. Add <code>data/rides.json</code> (see <code>tools/strava_to_rides.py</code> in the theme).</p>
+{{- else }}
+<header class="page-hero">
+  <span class="label">stats</span>
+  <h1>{{ .Title }}</h1>
+  <div class="lead">{{ .Content }}</div>
+</header>
+
+<div class="kpis">
+  <div class="tile kpi"><span class="label">distance</span><b>{{ partial "fmt/dist.html" (dict "km" $r.km) }}</b><small class="muted">since {{ (time.AsTime $r.first).Format "Jan 2006" }}</small></div>
+  <div class="tile kpi"><span class="label">rides</span><b>{{ $r.rides }}</b><small class="muted">{{ $r.hours }} h in the saddle</small></div>
+  <div class="tile kpi"><span class="label">climbed</span><b>{{ partial "fmt/climb.html" (dict "m" $r.climb) }}</b>{{- $ev := div (float $r.climb) 8849.0 -}}<small class="muted">{{ if ge $ev 1.0 }}{{ lang.FormatNumber 1 $ev }}× Everest{{ else }}{{ math.Round (mul $ev 100) | int }}% of Everest{{ end }}</small></div>
+  <div class="tile kpi"><span class="label">longest</span><b>{{ partial "fmt/dist.html" (dict "km" $r.longest_km "dec" 1) }}</b><small class="muted">{{ with $r.centuries }}{{ . }} century {{ cond (eq . 1) "ride" "rides" }}{{ else }}single ride{{ end }}</small></div>
+</div>
+
+<section class="tile">
+  <span class="label">by year</span>
+  <h2>Year by year</h2>
+  <div class="years">
+    {{- range sort $r.by_year "year" "desc" }}
+    <div class="year-card" id="y{{ .year }}">
+      <h3 class="mono"><a href="#y{{ .year }}">{{ .year }}</a></h3>
+      <dl>
+        <dt>distance</dt><dd>{{ partial "fmt/dist.html" (dict "km" .km) }}</dd>
+        <dt>rides</dt><dd>{{ .rides }}</dd>
+        <dt>climbed</dt><dd>{{ partial "fmt/climb.html" (dict "m" .climb) }}</dd>
+      </dl>
+      <p class="highlight"><span class="mono muted">longest</span> {{ partial "fmt/dist.html" (dict "km" .longest_km "dec" 1) }} on {{ (time.AsTime .longest_date).Format "January 2" }}{{ if ge (float .longest_km) 100.0 }} · a century{{ end }}</p>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<section class="tile">
+  <span class="label">calendar</span>
+  <h2>Every ride, every day</h2>
+  {{- range sort $r.by_year "year" "desc" }}
+  <h3 class="cal-year mono">{{ .year }} <span class="muted">· {{ partial "fmt/dist.html" (dict "km" .km) }}</span></h3>
+  {{ partial "calendar.html" (dict "year" .year "days" $r.days) }}
+  {{- end }}
+  <div class="legend">less <i class="lg0"></i><i class="lg1"></i><i class="lg2"></i><i class="lg3"></i><i class="lg4"></i> more</div>
+</section>
+
+<div class="two-up">
+  <section class="tile">
+    <span class="label">season</span>
+    <h2>The season</h2>
+    <p class="muted small-note">{{ partial "fmt/unit.html" "dist" }} by month, all years combined.</p>
+    {{ partial "season-chart.html" $r.by_month }}
+  </section>
+  <section class="tile">
+    <span class="label">goals</span>
+    <h2>Measured against the world</h2>
+    {{ partial "goals.html" $r }}
+    <h3 class="sub">year over year</h3>
+    {{- $ymax := 1.0 -}}{{- range $r.by_year }}{{ if gt (float .km) $ymax }}{{ $ymax = float .km }}{{ end }}{{ end -}}
+    {{- range $r.by_year }}
+    <div class="goal">
+      <div class="goal-head"><span class="mono">{{ .year }}</span><span class="mono">{{ partial "fmt/dist.html" (dict "km" .km) }}</span></div>
+      <div class="bar"><span style="width: {{ math.Round (mul 100 (div (float .km) $ymax)) }}%"></span></div>
+    </div>
+    {{- end }}
+  </section>
+</div>
+
+<p class="muted meta">{{ site.Params.statsNote | default (printf "Last ride %s. Only dates and distances are published: no routes, maps or locations." ((time.AsTime $r.last).Format "January 2006")) }}</p>
+{{- end }}
+{{ end }}
