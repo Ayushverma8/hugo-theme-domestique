@@ -5,6 +5,8 @@ a season, a set of goals and a garage of bikes, and write up the rides worth rem
 
 > *Domestique*: the rider who works for the team. This theme stays out of the way and carries the numbers.
 
+**[Live demo](https://ayushverma8.github.io/hugo-theme-domestique/)** (a fictional rider, generated data)
+
 ![Domestique home page in dark mode](https://raw.githubusercontent.com/Ayushverma8/hugo-theme-domestique/main/images/screenshot.png)
 
 ## Features

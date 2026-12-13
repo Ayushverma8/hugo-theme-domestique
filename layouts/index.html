@@ -8,7 +8,7 @@
     {{- with .Params.tagline | default site.Params.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
     <div class="prose">{{ .Content }}</div>
     {{- with .Params.buttons }}
-    <p class="cta">{{ range . }}<a href="{{ .url | relURL }}"{{ if .primary }} class="primary"{{ end }}>{{ .label }}</a>{{ end }}</p>
+    <p class="cta">{{ range . }}<a href="{{ strings.TrimPrefix "/" .url | relURL }}"{{ if .primary }} class="primary"{{ end }}>{{ .label }}</a>{{ end }}</p>
     {{- end }}
   </div>
 </section>
@@ -17,7 +17,7 @@
 
 <section class="bento">
   {{- with $r }}
-  <a class="tile t-dist" href="{{ site.Params.statsURL | default "/stats/" | relURL }}">
+  <a class="tile t-dist" href="{{ site.Params.statsURL | default "stats/" | strings.TrimPrefix "/" | relURL }}">
     <span class="label">distance</span>
     <h2>{{ partial "fmt/dist.html" (dict "km" .km) }} since {{ (time.AsTime .first).Format "2006" }}</h2>
     {{- $max := 1.0 -}}{{- range .by_month }}{{ if gt (float .) $max }}{{ $max = float . }}{{ end }}{{ end -}}
@@ -57,7 +57,7 @@
   {{- end }}
 
   {{- with hugo.Data.gear }}
-  <a class="tile t-gear" href="{{ site.Params.gearURL | default "/gear/" | relURL }}">
+  <a class="tile t-gear" href="{{ site.Params.gearURL | default "gear/" | strings.TrimPrefix "/" | relURL }}">
     <span class="label">garage</span>
     <h2>{{ len .bikes }} {{ cond (eq (len .bikes) 1) "bike" "bikes" }}</h2>
     <ul class="chips">{{ range .bikes }}<li>{{ .name }}</li>{{ end }}</ul>

@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 {{- end }}
 {{- with site.Params.favicon }}
-<link rel="icon" href="{{ . | relURL }}">
+<link rel="icon" href="{{ strings.TrimPrefix "/" . | relURL }}">
 {{- else }}
 <link rel="icon" href="data:image/svg+xml,{{ partial "logo-svg.html" (dict "color" "%23e8590c") | safeURL }}">
 {{- end }}

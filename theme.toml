@@ -3,7 +3,7 @@ license = "MIT"
 licenselink = "https://github.com/Ayushverma8/hugo-theme-domestique/blob/main/LICENSE"
 description = "A fast, privacy-first Hugo theme for cyclists: ride stats, a riding calendar, season charts, distance goals, ride reports and a gear garage. No JavaScript frameworks, no trackers, no web fonts."
 homepage = "https://github.com/Ayushverma8/hugo-theme-domestique"
-demosite = "https://github.com/Ayushverma8/hugo-theme-domestique/tree/main/exampleSite"
+demosite = "https://ayushverma8.github.io/hugo-theme-domestique/"
 tags = ["blog", "personal", "portfolio", "sports", "cycling", "dark", "light", "minimal", "responsive", "data", "dashboard"]
 features = [
   "ride stats dashboard",
